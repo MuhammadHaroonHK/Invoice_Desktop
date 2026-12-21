@@ -1,0 +1,344 @@
+/* =============================================================================
+   DESIGN TOKENS — source of truth, extracted from the Figma file
+   "Printer Repair Shop – Billing System (Desktop)"
+   -----------------------------------------------------------------------------
+   Layer 1 — PRIMITIVES: raw palette + type scale taken from Figma variables.
+   Layer 2 — SEMANTICS: what the UI means (surface, border, primary, sidebar…).
+   Components consume semantics; only brand decoration uses primitives.
+
+   Figma variable → token mapping
+     brand/primary      #2563eb   → --primary
+     brand/subtle       #eff6ff   → --primary-subtle
+     brand/on-dark      #60a5fa   → --sidebar-accent
+     bg/canvas          #f5f7fa   → --background
+     bg/surface         #ffffff   → --card
+     bg/subtle          #f1f5f9   → --muted
+     bg/sidebar         #0f172a   → --sidebar
+     bg/sidebar-active  #1e293b   → --sidebar-active
+     text/primary       #0f172a   → --foreground
+     text/secondary     #475569   → --muted-foreground
+     text/muted         #94a3b8   → --subtle-foreground
+     text/inverse       #ffffff   → --primary-foreground
+     text/sidebar       #cbd5e1   → --sidebar-foreground
+     text/sidebar-muted #64748b   → --sidebar-muted
+     border/default     #e2e8f0   → --border
+     border/strong      #cbd5e1   → --border-strong
+     danger/solid       #dc2626   → --destructive
+     danger/fg          #b91c1c   → --danger
+     danger/bg          #fee2e2   → --danger-surface
+     success/fg         #15803d   → --success
+     success/bg         #dcfce7   → --success-surface
+     warning/fg         #b45309   → --warning
+     warning/bg         #fef3c7   → --warning-surface
+     neutral/fg         #475569   → --neutral
+     neutral/bg         #f1f5f9   → --neutral-surface
+   ========================================================================== */
+
+@theme {
+  /* ---------------------------------------------------------------- FONTS */
+  /* Figma: Inter (Regular 400 / Medium 500 / Semi Bold 600 / Bold 700) */
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  /* -------------------------------------------------------------- BRAND */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --color-brand-950: #172554;
+
+  /* ------------------------------------------------------------- SLATE */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+
+  /* ----------------------------------------------------------- EMERALD */
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+
+  /* ------------------------------------------------------------- STATUS */
+  --color-success-100: #dcfce7;
+  --color-success-700: #15803d;
+  --color-warning-100: #fef3c7;
+  --color-warning-700: #b45309;
+  --color-danger-100: #fee2e2;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+
+  /* -------------------------------------------------------------- TYPE */
+  /* Figma text styles. Utilities: text-display, text-h1, text-h2, text-h3,
+     text-body, text-body-medium, text-caption, text-caption-medium,
+     text-overline. */
+  --text-display: 1.75rem; /* 28px */
+  --text-display--line-height: 2.25rem; /* 36px */
+  --text-display--font-weight: 700;
+
+  --text-h1: 1.375rem; /* 22px */
+  --text-h1--line-height: 1.875rem; /* 30px */
+  --text-h1--font-weight: 600;
+
+  --text-h2: 1.125rem; /* 18px */
+  --text-h2--line-height: 1.625rem; /* 26px */
+  --text-h2--font-weight: 600;
+
+  --text-h3: 0.9375rem; /* 15px */
+  --text-h3--line-height: 1.375rem; /* 22px */
+  --text-h3--font-weight: 600;
+
+  --text-body: 0.875rem; /* 14px */
+  --text-body--line-height: 1.25rem; /* 20px */
+  --text-body--font-weight: 400;
+
+  --text-body-medium: 0.875rem; /* 14px */
+  --text-body-medium--line-height: 1.25rem; /* 20px */
+  --text-body-medium--font-weight: 500;
+
+  --text-caption: 0.75rem; /* 12px */
+  --text-caption--line-height: 1rem; /* 16px */
+  --text-caption--font-weight: 400;
+
+  --text-caption-medium: 0.75rem; /* 12px */
+  --text-caption-medium--line-height: 1rem; /* 16px */
+  --text-caption-medium--font-weight: 500;
+
+  --text-overline: 0.6875rem; /* 11px */
+  --text-overline--line-height: 1rem; /* 16px */
+  --text-overline--font-weight: 600;
+  --text-overline--letter-spacing: 0.06em; /* 0.66px @ 11px */
+
+  /* -------------------------------------------------------------- RADII */
+  /* Sizes come from Figma: controls 8px, tiles 10px, cards 12px, pills. */
+
+  /* ------------------------------------------------------------ SHADOWS */
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(15 23 42 / 0.06),
+    0 1px 2px -1px rgb(15 23 42 / 0.04);
+  --shadow-md: 0 4px 8px -2px rgb(15 23 42 / 0.08),
+    0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --shadow-lg: 0 12px 16px -4px rgb(15 23 42 / 0.08),
+    0 4px 6px -2px rgb(15 23 42 / 0.03);
+  --shadow-xl: 0 20px 24px -4px rgb(15 23 42 / 0.08),
+    0 8px 8px -4px rgb(15 23 42 / 0.03);
+
+  /* ----------------------------------------------------------- LAYOUT */
+  --container-content: 48rem; /*  768px */
+  --container-page: 75rem; /* 1200px */
+  --container-wide: 90rem; /* 1440px */
+  --container-settings: 70.5rem; /* 1128px */
+
+  /* Extra breakpoint below Tailwind's `sm` (640px) */
+  --breakpoint-xs: 30rem; /*  480px */
+
+  /* Full 1440px desktop frame from Figma. The sidebar plus 32px gutters and
+     the 320px dashboard side column fit without compressing the invoice table. */
+  --breakpoint-3xl: 90rem; /* 1440px */
+}
+
+/* ============================================================================
+   SEMANTIC TOKENS — light theme (the Figma theme)
+   ========================================================================== */
+
+:root {
+  --radius: 0.5rem; /* 8px — base control radius */
+
+  --background: #f5f7fa; /* bg/canvas */
+  --foreground: #0f172a; /* text/primary */
+
+  --card: #ffffff; /* bg/surface */
+  --card-foreground: #0f172a;
+
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  --primary: #2563eb; /* brand/primary */
+  --primary-foreground: #ffffff;
+  --primary-subtle: #eff6ff; /* brand/subtle */
+
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+
+  --muted: #f1f5f9; /* bg/subtle */
+  --muted-foreground: #475569; /* text/secondary */
+  --subtle-foreground: #94a3b8; /* text/muted */
+
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
+
+  --destructive: #dc2626; /* danger/solid */
+  --destructive-foreground: #ffffff;
+
+  --danger: #b91c1c; /* danger/fg */
+  --danger-surface: #fee2e2; /* danger/bg */
+
+  --success: #15803d; /* success/fg */
+  --success-surface: #dcfce7; /* success/bg */
+
+  --warning: #b45309; /* warning/fg */
+  --warning-surface: #fef3c7; /* warning/bg */
+
+  --neutral: #475569; /* neutral/fg */
+  --neutral-surface: #f1f5f9; /* neutral/bg */
+
+  --border: #e2e8f0; /* border/default */
+  --border-strong: #cbd5e1; /* border/strong */
+  --input: #cbd5e1;
+  --ring: #2563eb;
+
+  /* Sidebar is always dark, even in the light theme */
+  --sidebar: #0f172a; /* bg/sidebar */
+  --sidebar-active: #1e293b; /* bg/sidebar-active */
+  --sidebar-foreground: #cbd5e1; /* text/sidebar */
+  --sidebar-muted: #64748b; /* text/sidebar-muted */
+  --sidebar-accent: #60a5fa; /* brand/on-dark */
+  --sidebar-strong: #ffffff; /* active labels on the always-dark sidebar */
+}
+
+/* ============================================================================
+   DARK THEME — not part of the Figma desktop spec yet.
+   Present so a theme toggle can be added without touching components.
+   ========================================================================== */
+
+.dark {
+  --background: #020617;
+  --foreground: #f8fafc;
+
+  --card: #0f172a;
+  --card-foreground: #f8fafc;
+
+  --popover: #0f172a;
+  --popover-foreground: #f8fafc;
+
+  --primary: #60a5fa;
+  --primary-foreground: #0f172a;
+  --primary-subtle: #1e293b;
+
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+
+  --muted: #1e293b;
+  --muted-foreground: #cbd5e1;
+  --subtle-foreground: #94a3b8;
+
+  --accent: #1e293b;
+  --accent-foreground: #f8fafc;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --danger: #fca5a5;
+  --danger-surface: #450a0a;
+
+  --success: #86efac;
+  --success-surface: #052e16;
+
+  --warning: #fcd34d;
+  --warning-surface: #451a03;
+
+  --neutral: #cbd5e1;
+  --neutral-surface: #1e293b;
+
+  --border: #1e293b;
+  --border-strong: #334155;
+  --input: #334155;
+  --ring: #60a5fa;
+
+  --sidebar: #020617;
+  --sidebar-active: #0f172a;
+  --sidebar-foreground: #cbd5e1;
+  --sidebar-muted: #64748b;
+  --sidebar-accent: #60a5fa;
+  --sidebar-strong: #ffffff;
+}
+
+/* ============================================================================
+   EXPOSE SEMANTICS AS TAILWIND UTILITIES
+   Example: --color-muted-foreground → text-muted-foreground
+   ========================================================================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-subtle: var(--primary-subtle);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-danger: var(--danger);
+  --color-danger-surface: var(--danger-surface);
+
+  --color-success: var(--success);
+  --color-success-surface: var(--success-surface);
+
+  --color-warning: var(--warning);
+  --color-warning-surface: var(--warning-surface);
+
+  --color-neutral: var(--neutral);
+  --color-neutral-surface: var(--neutral-surface);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-strong: var(--sidebar-strong);
+
+  /* Radius scale derived from --radius (8px) */
+  --radius-xs: calc(var(--radius) - 0.375rem); /*  2px */
+  --radius-sm: calc(var(--radius) - 0.25rem); /*  4px */
+  --radius-md: calc(var(--radius) - 0.125rem); /*  6px */
+  --radius-lg: var(--radius); /*  8px — controls */
+  --radius-xl: calc(var(--radius) + 0.25rem); /* 12px — cards */
+  --radius-2xl: calc(var(--radius) + 0.5rem); /* 16px */
+  --radius-3xl: calc(var(--radius) + 1rem); /* 24px */
+  --radius-control: var(--radius); /*  8px */
+  --radius-tile: calc(var(--radius) + 0.125rem); /* 10px */
+  --radius-card: calc(var(--radius) + 0.25rem); /* 12px */
+  --radius-nav: var(--radius); /*  8px */
+  --radius-full: 9999px;
+}

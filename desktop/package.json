@@ -1,0 +1,73 @@
+{
+  "name": "printfix-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PrintFix offline desktop billing app",
+  "author": {
+    "name": "PrintFix",
+    "email": "support@printfix.app"
+  },
+  "homepage": "https://github.com/AS-Soft-Web/PrintFix",
+  "desktopName": "PrintFix",
+  "main": "dist/main.js",
+  "scripts": {
+    "build:main": "tsc -p tsconfig.json",
+    "build:client": "node scripts/build-client.mjs",
+    "build": "npm run build:client && npm run build:main",
+    "dev": "npm run build:main && electron .",
+    "start": "npm run build && electron .",
+    "package:linux": "npm run build && electron-builder --linux",
+    "package:win": "npm run build && electron-builder --win",
+    "package": "npm run build && electron-builder --linux --win"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.5",
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.9.3"
+  },
+  "build": {
+    "appId": "com.printf.pc",
+    "productName": "PrintFix",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../client/dist",
+        "to": "client"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "build/icon.png",
+      "category": "Office",
+      "maintainer": "PrintFix <support@printfix.app>",
+      "synopsis": "Offline billing and invoicing for print shops",
+      "syncDesktopName": true
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
